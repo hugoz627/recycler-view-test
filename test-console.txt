@@ -1,0 +1,15 @@
+请在微信开发者工具的 Console 中输入以下命令查看：
+
+1. 检查数据是否加载：
+   getCurrentPages()[0].data.recycleList
+
+2. 检查 ctx 是否创建成功：
+   getCurrentPages()[0].ctx
+
+3. 检查所有数据：
+   getCurrentPages()[0].allData
+
+4. 检查高度：
+   getCurrentPages()[0].data.recycleViewHeight
+
+请把输出结果告诉我

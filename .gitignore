@@ -1,0 +1,16 @@
+# Node modules
+node_modules/
+miniprogram/node_modules/
+miniprogram/miniprogram_npm/
+package-lock.json
+miniprogram/package-lock.json
+
+# WeChat DevTools
+.DS_Store
+*.swp
+*.swo
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

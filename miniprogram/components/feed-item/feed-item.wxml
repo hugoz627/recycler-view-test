@@ -1,0 +1,64 @@
+<!-- 动态卡片组件 -->
+<view class="feed-item" data-id="{{item.id}}">
+  <!-- 用户信息区 -->
+  <view class="user-info">
+    <image class="avatar" src="{{item.avatar}}" mode="aspectFill" />
+    <view class="user-content">
+      <text class="nickname">{{item.nickname}} #{{item.id}}</text>
+      <text class="time">{{item.time}}</text>
+    </view>
+  </view>
+
+  <!-- 文本内容区 -->
+  <view class="content-text">
+    <text class="text">{{item.content}}</text>
+  </view>
+
+  <!-- 图片区域 -->
+  <view wx:if="{{item.contentType === 'text-image' && item.images}}" class="images-container image-count-{{item.images.length}}">
+    <block wx:for="{{item.images}}" wx:key="*this" wx:for-item="imageUrl" wx:for-index="imgIndex">
+      <image 
+        class="content-image" 
+        src="{{imageUrl}}" 
+        mode="aspectFill"
+        data-urls="{{item.images}}"
+        data-index="{{imgIndex}}"
+        bindtap="previewImage"
+        lazy-load="{{true}}"
+        show-menu-by-longpress="{{false}}"
+      />
+    </block>
+  </view>
+
+  <!-- 视频区域 -->
+  <view wx:if="{{item.contentType === 'text-video' && item.video}}" class="video-container">
+    <image class="video-cover" src="{{item.video.cover}}" mode="aspectFill" />
+    <view class="video-play-btn">
+      <text class="play-icon">▶</text>
+    </view>
+  </view>
+
+  <!-- 互动数据展示 -->
+  <view class="interaction-stats">
+    <text wx:if="{{item.likeCount > 0}}" class="stat-item">{{likeCountText}} 赞</text>
+    <text wx:if="{{item.commentCount > 0}}" class="stat-item">{{commentCountText}} 评论</text>
+    <text wx:if="{{item.shareCount > 0}}" class="stat-item">{{shareCountText}} 转发</text>
+  </view>
+
+  <!-- 操作按钮区 -->
+  <view class="action-bar">
+    <view class="action-btn" data-id="{{item.id}}" bindtap="onLike">
+      <text class="action-icon {{item.isLiked ? 'liked' : ''}}">{{item.isLiked ? '♥' : '♡'}}</text>
+      <text class="action-text {{item.isLiked ? 'liked' : ''}}">点赞</text>
+    </view>
+    <view class="action-btn" data-id="{{item.id}}" bindtap="onComment">
+      <text class="action-icon">💬</text>
+      <text class="action-text">评论</text>
+    </view>
+    <view class="action-btn" data-id="{{item.id}}" bindtap="onShare">
+      <text class="action-icon">🔗</text>
+      <text class="action-text">转发</text>
+    </view>
+  </view>
+</view>
+

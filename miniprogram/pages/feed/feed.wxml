@@ -1,0 +1,36 @@
+<!-- 动态列表页面 -->
+<view class="feed-page">
+  <recycle-view 
+    id="recycleView" 
+    class="recycle-view"
+    batch="{{batchSetRecycleData}}" 
+    height="{{recycleViewHeight}}"
+  >
+    <!-- 隐形测量插槽：按条渲染用于尺寸测量 -->
+    <view slot="itemsize">
+      <block wx:for="{{measureList}}" wx:key="id" wx:for-item="feedData">
+        <view class="feed-item-measure">
+          <feed-item item="{{feedData}}" />
+        </view>
+      </block>
+    </view>
+
+    <view slot="before" class="loading-tip" wx:if="{{isLoading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <recycle-item wx:for="{{recycleList}}" wx:key="id" wx:for-item="feedData">
+      <feed-item 
+        item="{{feedData}}"
+        bind:like="onLike"
+        bind:comment="onComment"
+        bind:share="onShare"
+      />
+    </recycle-item>
+
+    <view slot="after" class="load-more">
+      <text wx:if="{{hasMore}}">上拉加载更多</text>
+      <text wx:else>没有更多了</text>
+    </view>
+  </recycle-view>
+</view>

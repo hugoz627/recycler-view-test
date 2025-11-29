@@ -1,0 +1,11 @@
+{
+  "usingComponents": {
+    "recycle-view": "miniprogram-recycle-view/recycle-view",
+    "recycle-item": "miniprogram-recycle-view/recycle-item",
+    "feed-item": "/components/feed-item/feed-item"
+  },
+  "navigationBarTitleText": "动态",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": true
+}
+
